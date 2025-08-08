@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Támogatás — Trust Fund</title>
+<style>
+  :root{font-family:Inter, system-ui, -apple-system, "Segoe UI", Roboto, Arial;}
+  body{margin:0;background:#f6f7fb;color:#111}
+  header{background:#0b1220;color:#fff;padding:2rem;text-align:center}
+  .wrap{max-width:920px;margin:2rem auto;padding:1rem}
+  .card{background:#fff;border-radius:12px;box-shadow:0 6px 18px rgba(15,23,42,0.08);padding:1.25rem;margin-bottom:1rem}
+  h1{margin:0 0 .5rem;font-size:1.5rem}
+  p.lead{margin:0 0 1rem;color:#334155}
+  .tiers{display:flex;gap:1rem;flex-wrap:wrap}
+  .tier{flex:1;min-width:180px;padding:1rem;border-radius:10px;border:1px solid #e6e9ef}
+  .tier h3{margin:.25rem 0}
+  .actions{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:1rem}
+  button{cursor:pointer;padding:.6rem .9rem;border-radius:8px;border:0}
+  .btn-primary{background:#0369a1;color:#fff}
+  .btn-ghost{background:#eef2ff}
+  footer{font-size:.85rem;color:#64748b;text-align:center;margin-top:2rem}
+  .small{font-size:.9rem;color:#475569}
+  input[type='number']{width:120px;padding:.5rem;border-radius:6px;border:1px solid #cbd5e1}
+  .row{display:flex;gap:1rem;align-items:center}
+  @media(max-width:640px){.tiers{flex-direction:column}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Segíts nekem — Támogasd a munkámat</h1>
+  <div class="small">Köszönöm, hogy támogatni szeretnél! Itt biztonságosan tudsz adományozni.</div>
+</header>
+<main class="wrap">
+  <section class="card">
+    <h1>Kik vagyok és mire megy a támogatás</h1>
+    <p class="lead">Rövid, őszinte leírás arról, hogy kik vagyunk (vagy Te), miért van szükség a támogatásra, mire fordítod a beérkező összegeket (pl. felszerelés, fejlesztés, megélhetés, jótékonyság). A transzparencia növeli a bizalmat — tüntesd fel az adószámot / jogi státuszt, ha van.</p>
+  </section>
+
+  <section class="card">
+    <h1>Gyors adományi lehetőségek</h1>
+    <div class="tiers">
+      <div class="tier">
+        <h3>Bronz — 1 000 Ft</h3>
+        <p class="small">Köszönő e-mail, köszönet a támogatásért.</p>
+        <div class="actions">
+          <!-- PayPal Donate (placeholder) -->
+          <form action="https://www.paypal.com/donate" method="post" target="_blank" style="display:inline">
+            <input type="hidden" name="business" value="your-paypal-email@example.com">
+            <input type="hidden" name="amount" value="1000">
+            <button type="submit" class="btn-primary">Adományozás PayPal-lal</button>
+          </form>
+        </div>
+      </div>
+
+      <div class="tier">
+        <h3>Ezüst — 5 000 Ft</h3>
+        <p class="small">Köszönőlevél + exkluzív frissítések.</p>
+        <div class="actions">
+          <a href="#" id="bmc-link" target="_blank" class="btn-ghost" style="display:inline-block;padding:.6rem .9rem;border-radius:8px;text-decoration:none;color:#0369a1">Buy Me a Coffee</a>
+        </div>
+      </div>
+
+      <div class="tier">
+        <h3>Arany — 15 000 Ft</h3>
+        <p class="small">Köszönet + személyes konzultáció / köszönet a weboldalon.</p>
+        <div class="actions">
+          <button class="btn-primary" id="stripe-checkout">Stripe (Checkout link)</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h1>Egyedi összeg</h1>
+    <p class="small">Ha más összeget szeretnél küldeni, add meg alább — ennek feldolgozásához PayPal, Stripe vagy banki átutalás használható.</p>
+    <div class="row">
+      <input type="number" id="custom-amount" placeholder="Összeg (Ft)" />
+      <button class="btn-primary" id="custom-pay">Adományozok</button>
+      <button class="btn-ghost" id="bank-info">Banki adatok</button>
+    </div>
+  </section>
+
+  <section class="card">
+    <h1>Átláthatóság és jogi infók</h1>
+    <p class="small">Javasolt mezők: cél megnevezése, adószám/jogi státusz (ha releváns), jótékonysági státusz. Ha gyűjtésed fizetési feldolgozót használ, győződj meg róla, hogy megfelelsz a helyi jogszabályoknak (adózás, számlázás).</p>
+  </section>
+
+  <footer>
+    <div class="small">Ha szeretnéd, beállítom neked a PayPal/Stripe integrációt, vagy feltöltöm ezt a honlapot GitHub Pages-re / Netlify-re.</div>
+  </footer>
+</main>
+
+<script>
+  document.getElementById('bmc-link').href = 'https://www.buymeacoffee.com/yourname';
+
+  document.getElementById('stripe-checkout').addEventListener('click', function(){
+    alert('A Stripe Checkout gomb csak helykitöltő. A valós használathoz szükséges egy Stripe fiók és szerver-oldali integráció. Kérj segítséget a beállításhoz.');
+  });
+
+  document.getElementById('custom-pay').addEventListener('click', function(){
+    const amount = Number(document.getElementById('custom-amount').value);
+    if(!amount || amount <= 0){
+      alert('Adj meg egy pozitív összeget (Ft)');
+      return;
+    }
+    alert('Köszönöm! Erről a böngésző csak értesítést ad. Éles fizetéshez állítsd be a PayPal/Stripe integrációt.');
+  });
+
+  document.getElementById('bank-info').addEventListener('click', function(){
+    alert('IBAN: HU00 0000 0000 0000 0000 0000\nBIC/SWIFT: XXXXXXX\nKedvezményezett: A te neved\n(Helyettesítsd a fenti adatokat a saját banki adataiddal.)');
+  });
+</script>
+</body>
+</html>
